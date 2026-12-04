@@ -13,10 +13,10 @@ A hands-on lab where I scanned an intentionally vulnerable virtual machine, capt
 
 Both VMs use a Host-Only adapter on the same network. Connectivity was confirmed with `ping`.
 
-![Lab setup](screenshots/01-lab-setup.png)
-![Kali IP](screenshots/02-kali-ip.png)
-![Target IP](screenshots/03-metasploitable-ip.png)
-![Ping test](screenshots/04-ping.png)
+![Lab setup](01-lab-setup.png)
+![Kali IP](02-kali-ip.png)
+![Target IP](03-metasploitable-ip.png)
+![Ping test](04-ping.png)
 
 ## Tools used
 
@@ -32,7 +32,7 @@ sudo nmap -sV -O 192.168.56.101 -oN nmap-scan.txt
 
 `-sV` detects service versions, `-O` guesses the operating system, and `-oN` saves the output. The scan found **23 open TCP ports** (977 closed) in about 15 seconds. Full output: [nmap-scan.txt](nmap-scan.txt).
 
-![Nmap results](screenshots/05-nmap-results.png)
+![Nmap results](05-nmap-results.png)
 
 ### Findings
 
@@ -69,19 +69,19 @@ Filter: `tcp.flags.syn==1 && tcp.flags.ack==0`
 
 This shows a long run of SYN packets from 192.168.56.102 to many different ports on 192.168.56.101 in a fraction of a second. That pattern, one source hitting many ports quickly, is what a SYN port scan looks like and what an IDS would flag.
 
-![SYN scan in Wireshark](screenshots/06-wireshark-syn-scan.png)
+![SYN scan in Wireshark](06-wireshark-syn-scan.png)
 
 ### FTP: anonymous login
 
 The target banner reads `vsFTPd 2.3.4`, and an anonymous login succeeded (`230 Login successful`). In the capture, the `USER` and `PASS` commands appear in plain text.
 
-![FTP login](screenshots/07-ftp-anonymous-login.png)
+![FTP login](07-ftp-anonymous-login.png)
 
 ### Telnet: plaintext session
 
 I first mistyped the username (login failed), then logged in with the default Metasploitable credentials. Everything in a Telnet session, including usernames and passwords, travels unencrypted, so anyone on the network could read it with Wireshark (Follow → TCP Stream).
 
-![Telnet login](screenshots/08-telnet-login.png)
+![Telnet login](08-telnet-login.png)
 
 ### HTTP
 
